@@ -36,8 +36,35 @@
                 <h1 class="h3 mb-0">
                     Task List
                 </h1>
+            
+                <!-- USER DROP -->
+                <div class="dropdown d-inline-block">
+
+                    <button class="btn btn-user dropdown-toggle" type="button" data-bs-toggle="dropdown"
+                        aria-expanded="false">
+                        <i class="bi bi-person-circle"></i>
+                        Hi, {{ user.username }}
+                    </button>
+
+                    <ul class="dropdown-menu dropdown-menu-end">
+
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item" href="{% url 'logout' %}">
+                                <i class="bi bi-box-arrow-right me-2"></i>
+                                Logout
+                            </a>
+                        </li>
+
+                    </ul>
+                </div>
             </div>
         </div>
+
+
 
     </header>
 

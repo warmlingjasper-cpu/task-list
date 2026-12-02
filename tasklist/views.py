@@ -3,11 +3,12 @@ from .models import Task
 from .forms import TaskForm
 from django.contrib import messages
 from datetime import date, timedelta
+from django.contrib.auth.decorators import login_required
 
-
+@login_required
 def tasklist(request):
 
-    tasks = Task.objects.all()
+    tasks = Task.objects.filter(user=request.user)
 
     start_date = request.GET.get("start_date")
     end_date = request.GET.get("end_date")
@@ -36,14 +37,17 @@ def tasklist(request):
 
     return render(request, "tasklist/task_list.html", context)
 
-
+@login_required
 def task_create(request):
 
     if request.method == "POST":
         form = TaskForm(request.POST)
 
         if form.is_valid():
+            task = form.save(commit=False)
+            task.user = request.user
             form.save()
+
             messages.success(request, "Task created successfully!")
             return redirect("tasklist")
 
@@ -52,9 +56,9 @@ def task_create(request):
 
     return render(request, "tasklist/task_form.html", {"form": form})
 
-
+@login_required
 def task_delete(request, pk):
-    task = get_object_or_404(Task, pk=pk)
+    task = get_object_or_404(Task, pk=pk, user=request.user)
 
     if request.method == "POST":
         task.delete()
@@ -67,9 +71,9 @@ def task_delete(request, pk):
         {"task": task},
     )
 
-
+@login_required
 def task_update(request, pk):
-    task = get_object_or_404(Task, pk=pk)
+    task = get_object_or_404(Task, pk=pk, user=request.user)
     if request.method == "POST":
         form = TaskForm(request.POST, instance=task)
 
