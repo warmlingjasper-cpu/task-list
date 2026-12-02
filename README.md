@@ -31,63 +31,17 @@ SQLite
 
 <img width="1223" height="451" alt="image" src="https://github.com/user-attachments/assets/8daf55cb-e696-4dbe-8081-a95a8d6eacd4" />
 
-
-Installation
-1. Clone the repository
-git clone https://github.com/warmlingjasper-cpu/task-list.git
-cd task-list
-2. Create a virtual environment
-Windows
-python -m venv venv
-venv\Scripts\activate
-macOS / Linux
-python3 -m venv venv
-source venv/bin/activate
-3. Install dependencies
-pip install -r requirements.txt
-4. Apply migrations
-python manage.py migrate
-5. Run the development server
-python manage.py runserver
-
-Open your browser and access:
-
-http://127.0.0.1:8000/
-Project Structure
-task-list/
-│
-├── tasklist/
-│   ├── migrations/
-│   ├── templates/
-│   ├── forms.py
-│   ├── models.py
-│   ├── urls.py
-│   └── views.py
-│
-├── templates/
-├── static/
-├── manage.py
-├── requirements.txt
-├── .gitignore
-└── README.md
-Database
-
-This project uses SQLite for development.
-
-The db.sqlite3 file is not included in the repository. After cloning the project, run:
-
-python manage.py migrate
-
-Django will create a new local database automatically.
+Demo: https://task-list-x4hs.onrender.com/
+User: teste
+Password: tasklist.2026!
 
 Future Improvements
-User authentication
-User-specific tasks
 Task priority
 Search functionality
 Pagination
 Task categories
 Deployment to a production environment
+
 Author
 
 Lucas Warmling Jasper
