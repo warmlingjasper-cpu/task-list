@@ -5,6 +5,7 @@ from .models import Task
 class TaskForm(forms.ModelForm):
 
     description = forms.CharField(
+        max_length=300,
         widget=forms.Textarea(
             attrs={
                 "rows": 5,

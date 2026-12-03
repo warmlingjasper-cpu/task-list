@@ -46,7 +46,7 @@ def task_create(request):
         if form.is_valid():
             task = form.save(commit=False)
             task.user = request.user
-            form.save()
+            task.save()
 
             messages.success(request, "Task created successfully!")
             return redirect("tasklist")
